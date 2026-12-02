@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -6,134 +5,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cadastro de Usuário</title>
+    <title>Meu Perfil</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="estilo.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
     <div class="container">
 
-        <form id="formulario">
+        <h1>Formulário sobre Mim</h1>
 
-            <h2>Cadastro de Usuário</h2>
+        <p class="descricao">
+            Preencha o formulário abaixo com suas informações e preferências.
+        </p>
 
-            <label for="nome">Nome completo</label>
-            <input
-                type="text"
-                id="nome"
-                placeholder="Digite seu nome"
-            >
+        <form id="meuFormulario">
 
-            <label for="email">E-mail</label>
-            <input
-                type="text"
-                id="email"
-                placeholder="Digite seu e-mail"
-            >
+            <label for="nome">Nome completo:</label>
+            <input type="text" id="nome" name="nome" required>
 
-            <label for="idade">Idade</label>
-            <input
-                type="number"
-                id="idade"
-                placeholder="Digite sua idade"
-            >
+            <label for="idade">Idade:</label>
+            <input type="number" id="idade" name="idade" min="1" required>
 
-            <label for="senha">Senha</label>
-            <input
-                type="password"
-                id="senha"
-                placeholder="Crie uma senha"
-            >
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
 
-            <label for="confirmarSenha">Confirmar senha</label>
-            <input
-                type="password"
-                id="confirmarSenha"
-                placeholder="Digite sua senha novamente"
-            >
+            <label for="cidade">Cidade:</label>
+            <input type="text" id="cidade" name="cidade">
 
-            <button type="submit">
-                Cadastrar 
-            </button>
+            <label for="nascimento">Data de nascimento:</label>
+            <input type="date" id="nascimento" name="nascimento">
 
-            <p id="mensagem"></p>
+            <label for="cor">Cor favorita:</label>
+            <input type="text" id="cor" name="cor">
+
+            <label for="comida">Comida favorita:</label>
+            <input type="text" id="comida" name="comida">
+
+            <label for="filme">Filme favorito:</label>
+            <input type="text" id="filme" name="filme">
+
+            <label for="serie">Série favorita:</label>
+            <input type="text" id="serie" name="serie">
+
+            <label for="musica">Música favorita:</label>
+            <input type="text" id="musica" name="musica">
+
+            <label for="livro">Livro favorito:</label>
+            <input type="text" id="livro" name="livro">
+
+            <label for="hobby">Principal hobby:</label>
+            <input type="text" id="hobby" name="hobby">
+
+            <label for="genero">Gênero de filme favorito:</label>
+            <select id="genero" name="genero">
+                <option value="">Selecione</option>
+                <option value="comedia">Comédia</option>
+                <option value="acao">Ação</option>
+                <option value="aventura">Aventura</option>
+                <option value="terror">Terror</option>
+                <option value="romance">Romance</option>
+                <option value="ficcao">Ficção científica</option>
+            </select>
+
+            <label>Qual período do dia você prefere?</label>
+
+            <div class="opcoes">
+                <label>
+                    <input type="radio" name="periodo" value="manha">
+                    Manhã
+                </label>
+
+                <label>
+                    <input type="radio" name="periodo" value="tarde">
+                    Tarde
+                </label>
+
+                <label>
+                    <input type="radio" name="periodo" value="noite">
+                    Noite
+                </label>
+            </div>
+
+            <label>Quais atividades você gosta?</label>
+
+            <div class="opcoes">
+                <label>
+                    <input type="checkbox" name="atividades" value="musica">
+                    Música
+                </label>
+
+                <label>
+                    <input type="checkbox" name="atividades" value="esportes">
+                    Esportes
+                </label>
+
+                <label>
+                    <input type="checkbox" name="atividades" value="jogos">
+                    Jogos
+                </label>
+
+                <label>
+                    <input type="checkbox" name="atividades" value="leitura">
+                    Leitura
+                </label>
+            </div>
+
+            <label for="sobre">Conte um pouco sobre você:</label>
+            <textarea id="sobre" name="sobre" rows="5"></textarea>
+
+            <label for="sonho">Qual é um sonho que você gostaria de realizar?</label>
+            <textarea id="sonho" name="sonho" rows="4"></textarea>
+
+            <label for="coracao">O que é mais importante para você?</label>
+            <select id="coracao" name="coracao">
+                <option value="">Selecione</option>
+                <option value="familia">Família</option>
+                <option value="amigos">Amigos</option>
+                <option value="estudos">Estudos</option>
+                <option value="carreira">Carreira</option>
+                <option value="felicidade">Felicidade</option>
+            </select>
+
+            <button type="submit">Enviar formulário</button>
 
         </form>
 
+        <div id="resultado"></div>
+
     </div>
 
-    <script>
-
-        const formulario = document.getElementById("formulario");
-
-        formulario.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            // Capturar os valores
-            const nome = document.getElementById("nome").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const idade = document.getElementById("idade").value;
-            const senha = document.getElementById("senha").value;
-            const confirmarSenha = document.getElementById("confirmarSenha").value;
-
-            const mensagem = document.getElementById("mensagem");
-
-            // Verificar campos vazios
-            if (!nome || !email || !idade || !senha || !confirmarSenha) {
-                alert("Por favor, preencha todos os campos!");
-                mensagem.style.color = "red";
-                mensagem.textContent = "Existem campos vazios.";
-                return;
-            }
-
-            // Verificar e-mail
-            const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!emailValido.test(email)) {
-                alert("Digite um e-mail válido!");
-                mensagem.style.color = "red";
-                mensagem.textContent = "E-mail inválido.";
-                return;
-            }
-
-            // Verificar idade
-            if (!Number.isFinite(Number(idade)) || Number(idade) <= 0) {
-                alert("A idade deve ser um número maior que zero!");
-                mensagem.style.color = "red";
-                mensagem.textContent = "Idade inválida.";
-                return;
-            }
-
-            // Verificar tamanho da senha
-            if (senha.length < 6) {
-                alert("A senha deve ter pelo menos 6 caracteres!");
-                mensagem.style.color = "red";
-                mensagem.textContent = "Senha muito curta.";
-                return;
-            }
-
-            // Confirmar senha
-            if (senha !== confirmarSenha) {
-                alert("As senhas não são iguais!");
-                mensagem.style.color = "red";
-                mensagem.textContent = "As senhas não coincidem.";
-                return;
-            }
-
-            // Cadastro aprovado
-            alert("Cadastro realizado com sucesso!");
-
-            mensagem.style.color = "green";
-            mensagem.textContent = "Dados preenchidos corretamente! ";
-
-            formulario.reset();
-
-        });
-
-    </script>
-
 </body>
+
 </html>
+```
